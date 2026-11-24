@@ -726,6 +726,21 @@ section h2 { margin-bottom: 1rem; }
 .news p { color: var(--slate); margin: 0; }
 .news a { margin-top: auto; font-weight: 600; color: var(--navy-700); }
 .news a::after { content: " →"; }
+/* 90th anniversary feature (home page, above the news cards): logo panel beside the text; stacks on phones */
+.anniversary { display: grid; grid-template-columns: 1fr; background: var(--white); border: 1px solid rgba(15,42,78,.06);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 1.25rem; }
+.anniversary__logo { display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: var(--white);
+  border-bottom: 1px solid rgba(15,42,78,.08); }
+.anniversary__logo img { display: block; height: 200px; width: auto; }
+.anniversary__body { display: flex; flex-direction: column; justify-content: center; gap: .5rem; padding: 1.5rem 1.75rem; }
+.anniversary h3 { font-size: var(--fs-xl); margin: 0; }
+.anniversary p { color: var(--slate); margin: 0; max-width: 56ch; }
+.anniversary__link { margin-top: .5rem; font-weight: 600; color: var(--navy-700); }
+.anniversary__link::after { content: " →"; }
+@media (min-width: 720px) {
+  .anniversary { grid-template-columns: 250px 1fr; }
+  .anniversary__logo { border-bottom: 0; border-right: 1px solid rgba(15,42,78,.08); }
+}
 /* What's New: the featured-event card sits beside the news cards, which stack in a single column. */
 .news-layout { display: grid; gap: 1.25rem; grid-template-columns: 1fr; align-items: start; }
 .news-layout .news { grid-template-columns: 1fr; }
