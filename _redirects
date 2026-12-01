@@ -133,3 +133,7 @@
 /students-symposium.html /events/student-symposium 301
 /students /get-involved/students 301
 /students.html /get-involved/students 301
+
+# Developer notes are not part of the public site
+/README.md / 301
+/docs/* / 301

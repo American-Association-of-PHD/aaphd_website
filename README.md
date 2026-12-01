@@ -4,15 +4,8 @@ This repository holds the source files for the AAPHD website.
 
 ## Live site
 
-**Current (temporary):** https://american-association-of-phd.github.io/aaphd_website/
-Hosted on GitHub Pages, deployed from this repository.
-
-Note: the old `factorup.github.io/aaphd_website` URL (from before the August 2026 repo
-ownership transfer) is a dead, frozen snapshot — it no longer receives deploys and will
-not reflect any changes made after the transfer. Don't link to it.
-
-**Planned final home:** **https://aaphd.org**
-The site will migrate to Netlify (under AAPHD's own workspace) and replace the current WordPress site at aaphd.org. Timing is TBD.
+**Live:** https://aaphd.org (from December 8, 2026), hosted on **Cloudflare Pages**.
+**Test address:** https://aaphd-website.pages.dev (the same site, hidden from search engines).
 
 ## Where the source files live
 
@@ -28,25 +21,22 @@ Any file changes committed to the `main` branch auto-deploy to the live site wit
 
 ## How changes reach the live site
 
-1. A developer edits the files in a local working copy of this repository.
+1. A developer (or Claude, working with a developer) edits the files in a local working copy of this repository.
 2. The changes are committed and pushed to the `main` branch on GitHub.
-3. GitHub Pages auto-deploys within about a minute.
+3. Cloudflare Pages deploys automatically within about a minute. There is no build step.
 
-Any commit to `main` is live. There is no staging site (yet).
+Any commit to `main` is live. Check changes in a local preview first.
 
 ### A note for non-developers
 
-The GitHub website has an edit button (pencil icon) on every file. Clicking it and then "Commit changes" publishes the edit to the live site immediately. Please do not use this unless you know exactly what you're changing and have coordinated with whoever maintains the site.
+The GitHub website has an edit button (pencil icon) on every file. Clicking it and then "Commit changes" publishes the edit to the live site immediately. Please do not use this unless you know exactly what you are changing.
 
-## Planned migration to Netlify + aaphd.org
+## Hosting notes
 
-When the redesign is approved and ready for launch, three things move at once:
-
-1. **Hosting:** GitHub Pages → **Netlify** (AAPHD-owned workspace)
-2. **Domain:** `factorup.github.io/aaphd_website/` → **`aaphd.org`** (replacing the WordPress site currently there)
-3. ✅ **Repository ownership** (completed August 2026): moved from `FactorUp/aaphd_website` to `American-Association-of-PHD/aaphd_website`, with all 113 commits of history preserved.
-
-The edit → commit → auto-deploy workflow stays the same; only where the deploy runs changes. Netlify offers additional features (form handling, redirects, cache-control headers) that we can adopt post-migration.
+- **Hosting:** Cloudflare Pages, connected to this repository's `main` branch (no build command, output folder `/`).
+- **Headers and redirects:** `_headers` (security headers, noindex on the test address) and `_redirects` (old addresses to new pages) are read by Cloudflare Pages.
+- **Search:** `robots.txt` and `sitemap.xml` are at the site root. The sitemap lists every page; regenerate it when pages are added.
+- **Analytics:** Cloudflare Web Analytics, switched on in the Cloudflare dashboard (no code on the pages).
 
 ## Who to contact
 
@@ -71,7 +61,7 @@ This is a **static HTML site** — no build tool, no framework, no server-side c
 
 **Cache-busting:**
 - CSS, JS, and the favicon are referenced with a `?v=YYYYMMDDHHMM` query string on every page (68 total references).
-- Any commit that modifies `css/styles.css`, `js/main.js`, or `assets/logo.svg` should bump this version across all HTML pages in one pass. GitHub Pages caches assets for 10 minutes, and mobile browsers cache more aggressively; without the version bump, users see stale content until their cache expires.
+- Any commit that modifies `css/styles.css`, `js/main.js`, or `assets/logo.svg` should bump this version across all HTML pages in one pass. Browsers cache assets, and mobile browsers cache more aggressively; without the version bump, users see stale content until their cache expires.
 - Bump script (from repository root):
   ```bash
   python3 -c "
@@ -85,10 +75,10 @@ This is a **static HTML site** — no build tool, no framework, no server-side c
       open(f, 'w').write(c)
   "
   ```
-- Once we're on Netlify, this whole system can be replaced with a proper `Cache-Control` header. It's fine to leave in the meantime.
+- A `Cache-Control` header in `_headers` could replace this system later. It's fine to leave as is.
 
 **Deploy:**
-- GitHub Pages watches the `main` branch. There is no `.github/workflows/` folder and no build step. Push to `main`, done.
+- Cloudflare Pages watches the `main` branch. There is no `.github/workflows/` folder and no build step. Push to `main`, done.
 
-**Historical design notes:**
-- See `docs/iteration-06-design-notes.md` for the record of the last major redesign iteration (navigation IA overhaul, May 2026). Useful context for a successor developer.
+**Design reference:**
+- See `docs/design-standards.md` for the colors, components and layout rules.
